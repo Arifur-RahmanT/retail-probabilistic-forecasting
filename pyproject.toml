@@ -1,0 +1,30 @@
+[project]
+name = "retail-probabilistic-forecasting"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Md Arifur Rahman", email = "mdarifurrahman933@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "pandera>=0.36.0",
+    "psycopg[binary]>=3.3.10",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.10",
+]
+
+[project.scripts]
+retail-probabilistic-forecasting = "retail_probabilistic_forecasting:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
