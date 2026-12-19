@@ -160,10 +160,10 @@ def run() -> None:
     q90 = np.maximum(preds_raw[0.90], preds_raw[0.50])
 
     # Round first so stored interval_width and in_interval match PostgreSQL values exactly
-    actual_r = np.round(y_val_raw, 4)
-    q10_r = np.round(q10, 4)
-    q50_r = np.round(q50, 4)
-    q90_r = np.round(q90, 4)
+    actual_r = np.round(y_val_raw.astype(np.float64), 4)
+    q10_r = np.round(q10.astype(np.float64), 4)
+    q50_r = np.round(q50.astype(np.float64), 4)
+    q90_r = np.round(q90.astype(np.float64), 4)
 
     metrics = {
         "model_version": MODEL_VERSION,
