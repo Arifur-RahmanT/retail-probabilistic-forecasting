@@ -161,19 +161,24 @@ def run() -> None:
     metadata_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(f"3. Saved run metadata -> {metadata_path}")
 
+    actual_r = np.round(y_val_raw, 4)
+    q10_r = np.round(q10, 4)
+    q50_r = np.round(q50, 4)
+    q90_r = np.round(q90, 4)
+
     pred_df = pd.DataFrame(
         {
             "date": val_keys["date"].dt.strftime("%Y-%m-%d"),
             "store_nbr": val_keys["store_nbr"].astype(int),
             "family": val_keys["family"].astype(str),
             "model_version": MODEL_VERSION,
-            "actual_sales": np.round(y_val_raw, 4),
+            "actual_sales": actual_r,
             "is_dead_series": val_keys["is_dead_series"].astype(int),
-            "q10": np.round(q10, 4),
-            "q50": np.round(q50, 4),
-            "q90": np.round(q90, 4),
-            "interval_width": np.round(q90 - q10, 4),
-            "in_interval": ((y_val_raw >= q10) & (y_val_raw <= q90)).astype(int),
+            "q10": q10_r,
+            "q50": q50_r,
+            "q90": q90_r,
+            "interval_width": np.round(q90_r - q10_r, 4),
+            "in_interval": ((actual_r >= q10_r) & (actual_r <= q90_r)).astype(int),
         }
     )
 
