@@ -16,6 +16,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "scikit-learn>=1.10.0",
     "sqlalchemy>=2.1.10",
+    "xgboost>=3.4.1",
 ]
 
 [project.scripts]
