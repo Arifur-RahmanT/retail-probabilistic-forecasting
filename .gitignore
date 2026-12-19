@@ -11,3 +11,4 @@ data/exports/*
 .DS_Store
 .vscode/
 .idea/
+artifacts/
