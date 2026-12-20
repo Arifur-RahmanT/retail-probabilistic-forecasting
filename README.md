@@ -2,6 +2,8 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://retail-probabilistic-forecasting-favorita.streamlit.app/)
 
+[![CI](https://github.com/<YOUR_GITHUB_USERNAME>/retail-probabilistic-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/<YOUR_GITHUB_USERNAME>/retail-probabilistic-forecasting/actions/workflows/ci.yml)
+
 **Live Dashboard:** [retail-probabilistic-forecasting-favorita.streamlit.app](https://retail-probabilistic-forecasting-favorita.streamlit.app/) — interactive replay of the `lgbm_mondrian_cqr_v2` holdout forecasts (`2017-07-31` to `2017-08-15`), 8-origin rolling backtest, and `q50` vs. `q90` planning simulation.
 
 An end-to-end, leak-free **probabilistic demand forecasting pipeline** built on the **Corporación Favorita** retail dataset. Instead of predicting only a single point forecast, this system produces calibrated **80% prediction intervals ($q_{0.10}, q_{0.50}, q_{0.90}$)** over a 16-day forecast horizon, backed by a layered PostgreSQL data warehouse, versioned model artifacts, and automated `pytest` verification.
