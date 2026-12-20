@@ -118,6 +118,20 @@ Computing a separate conformity margin $\hat{Q}_g$ per leak-free demand regime (
 
 ![Demand Regime Comparison — lgbm_mondrian_cqr_v2](docs/images/regime_comparison_mondrian_cqr_v2.png)
 
+## Business Context & Headline Results
+
+This system supports a **demand and supply planner at a grocery retailer** deciding how much stock to plan for each `(store, product family)` over the upcoming forecast horizon. Rather than a single point estimate, it delivers an **expected demand level ($q_{0.50}$)** and an **upper planning level ($q_{0.90}$)** alongside a lower bound ($q_{0.10}$), giving planners visibility into both average volume and upside stockout risk.
+
+*Data scope: Corporación Favorita daily aggregates across 54 stores and 33 product families (1,782 series); store transaction counts are daily totals, not individual receipts.*
+
+| Model | WAPE (%) | Signed Bias (%) | MASE | Pinball ($q_{0.50}$) | 80% Coverage | Mean Width |
+|---|---:|---:|---:|---:|---:|---:|
+| **`lgbm_mondrian_cqr_v2` (Champion)** | **14.87%** | **+1.30%** | **0.7441** | **34.7213** | **80.48%** | 206.76 |
+| `lgbm_quantile_v1` (Raw) | 15.14% | +2.21% | 0.7577 | 35.3571 | 79.25% | **201.40** |
+| `xgb_quantile_v1` (Challenger) | 15.11% | -0.94% | 0.7563 | 35.2936 | 88.80% | 295.78 |
+
+> **Result at a glance:** **`lgbm_mondrian_cqr_v2`** achieves **`14.87%` WAPE** (**`25.6%` lower MAE** than the weekly seasonal-naive benchmark, `MASE = 0.7441`), **`+1.30%` signed bias**, and **`80.48%` coverage** on nominal 80% intervals (mean width `206.76` units).
+
 ---
 
 ## Repository Structure
