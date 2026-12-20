@@ -216,3 +216,28 @@ uv run pytest tests/test_predictions_warehouse.py -v
 ```
 
 *(Expected: **27 passed** verifying row count, date window, zero NULLs, zero quantile crossing, non-negative/dead-series rules, rounded interval consistency, metadata manifests, and `.joblib` loading across `lgbm_quantile_v1`, `xgb_quantile_v1`, and `lgbm_mondrian_cqr_v2`.)*
+
+## Limitations, Error Analysis & Next Iterations
+
+### Post-Holiday Weekend Dip (Holdout Diagnostic)
+Across the 16-day holdout (`2017-07-31` to `2017-08-15`), `lgbm_mondrian_cqr_v2` achieved **`80.48%` marginal coverage** and held between **`78.1%` and `84.2%`** daily coverage on 14 of 16 days. The main breakdown occurred on the weekend immediately following Ecuador's *Primer Grito de Independencia* holiday (Aug 10):
+- **2017-08-12 (Sat):** actual avg `444.8` vs. `q50` avg `516.9` (`72.3%` coverage; `391` below `q10`, `102` above `q90`)
+- **2017-08-13 (Sun):** actual avg `485.8` vs. `q50` avg `580.5` (`76.8%` coverage; `327` below `q10`, `86` above `q90`)
+
+These two days alone drove **718 `<q10` misses** system-wide, pointing to a long-weekend traffic shift not captured by standard weekly lags or day-of-holiday indicators.
+
+### Marginal vs. Series-Level Coverage
+Mondrian Split CQR calibrates coverage *marginally* across each demand regime, not individually per `(store, family)` series. On the 16-day holdout across all **1,782 series**:
+- **`> 85%` coverage:** 822 series (`46.1%`)
+- **`75% – 85%` coverage:** 531 series (`29.8%`)
+- **`60% – 75%` coverage:** 278 series (`15.6%`)
+- **`< 60%` coverage:** 151 series (`8.5%`)
+
+Overall, **1,353 / 1,782 series (`75.9%`)** achieved at least `75%` coverage.
+
+### Cost Simulation Caveat
+The `q50` vs. `q90` decision layer uses **assumed illustrative unit costs** (`holding = 1.0`, `stockout = 4.0`) because Corporación Favorita does not include price, margin, spoilage, or inventory ground truth.
+
+### Next Iterations
+1. **Holiday-window calendar features:** Add `days_to_holiday`, `days_since_holiday`, and post-holiday weekend indicators to better capture long-weekend shifts like Aug 12–13.
+2. **Normalized (volatility-scaled) & asymmetric CQR:** Scale calibration residuals by recent series volatility and calibrate lower/upper tails separately to tighten the 151 under-covered series without inflating the 822 over-covered series.

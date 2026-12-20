@@ -61,12 +61,18 @@ def plot_series(sub: pd.DataFrame, model_version: str, store_nbr: int, family: s
             label="Actual (outside 80% band)",
         )
 
-    ax.set_title(f"{model_version} — Store {store_nbr} | {family}", fontweight="bold")
+    fig.suptitle(f"{model_version} — Store {store_nbr} | {family}", fontweight="bold", fontsize=12)
     ax.set_ylabel("Daily Unit Sales")
     ax.xaxis.set_major_locator(mdates.DayLocator(interval=2))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
     ax.tick_params(axis="x", rotation=30)
-    ax.legend(loc="upper left", ncol=3, frameon=False, fontsize=9)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=3,
+        frameon=False,
+        fontsize=9,
+    )
     return fig
 
 
@@ -115,8 +121,8 @@ def main() -> None:
 
     st.subheader("Planner Snapshot")
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Expected Sales (avg q50)", f"{avg_q50:,.1f} units/day")
-    c2.metric("Upper Planning Level (avg q90)", f"{avg_q90:,.1f} units/day")
+    c1.metric("Expected Sales (avg q50, units/day)", f"{avg_q50:,.1f}")
+    c2.metric("Upper Planning Level (avg q90, units/day)", f"{avg_q90:,.1f}")
     c3.metric("Empirical 80% Coverage", f"{coverage:.1f}%")
     c4.metric(
         "Uncertainty Flag",
