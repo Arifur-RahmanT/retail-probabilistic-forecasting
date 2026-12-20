@@ -2,7 +2,7 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://retail-probabilistic-forecasting-favorita.streamlit.app/)
 
-[![CI](https://github.com/<YOUR_GITHUB_USERNAME>/retail-probabilistic-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/<YOUR_GITHUB_USERNAME>/retail-probabilistic-forecasting/actions/workflows/ci.yml)
+[![CI](https://github.com/<Arifur-RahmanT>/retail-probabilistic-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/<Arifur-RahmanT>/retail-probabilistic-forecasting/actions/workflows/ci.yml)
 
 **Live Dashboard:** [retail-probabilistic-forecasting-favorita.streamlit.app](https://retail-probabilistic-forecasting-favorita.streamlit.app/) — interactive replay of the `lgbm_mondrian_cqr_v2` holdout forecasts (`2017-07-31` to `2017-08-15`), 8-origin rolling backtest, and `q50` vs. `q90` planning simulation.
 
