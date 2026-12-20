@@ -1,11 +1,12 @@
-cat << 'EOF' > .github/workflows/ci.yml
 name: CI
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
 
 jobs:
   leakage-tests:
@@ -27,8 +28,3 @@ jobs:
 
       - name: Run feature leakage unit tests
         run: uv run pytest tests/test_features_leakage.py -v
-EOF
-
-git add .github/workflows/ci.yml
-git commit -m "ci: add GitHub Actions workflow for leakage unit tests"
-git push
